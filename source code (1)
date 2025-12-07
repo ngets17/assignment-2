@@ -1,0 +1,127 @@
+/******************************************************************************
+
+Welcome to GDB Online.
+  GDB online is an online compiler and debugger tool for C, C++, Python, PHP, Ruby, 
+  C#, OCaml, VB, Perl, Swift, Prolog, Javascript, Pascal, COBOL, HTML, CSS, JS
+  Code, Compile, Run and Debug online from anywhere in world.
+
+*******************************************************************************/
+include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    // define variables
+    int correctPIN = 1234;
+    int userPIN;
+    int attempts = 3;
+    double balance = 100.00;  // Starting balance
+    double amount;
+    int choice;
+
+
+   //capture input of the user
+  do {
+    printf("Please enter PIN: \n");
+    scanf("%d", &userPIN );
+
+    // If statement
+    if (userPIN <= 999){
+        printf("userPIN is too short\n");
+        attempts --;
+    }
+     else if (userPIN > 9999) {
+        printf("userPin is too long\n");
+        attempts --;
+    } /*else{
+        printf("PIN is exactly 4 digits\n");
+    }
+
+    if */  // check correctPIN
+    else {
+      if (userPIN == correctPIN) {
+        printf("Access Granted\n") ;
+        break; // stop loop since userPIN is correct
+    }
+     else {
+       attempts--;
+       printf("Incorrect PIN. You have %d attempts(s) left.\n", attempts);
+     }
+    }
+
+       if (attempts == 0){
+           printf("Account Locked. No attempts left.\n") ;
+       }
+
+    }
+      while (attempts > 0); // Stop program as PIN has failed
+
+        if(attempts == 0){
+            return 0;
+        }
+
+
+       do{
+        printf("Device menu\n");
+        printf("1.Balance Inquiry\n");
+        printf("2.Deposit\n");
+        printf("3.Withdrawal\n");
+        printf("4.Exit\n");
+
+    printf("Select your choice(1, 2, 3 or 4): ");
+    scanf("%d", &choice);
+
+    // switchcase
+    switch(choice){
+        case 1:
+            printf("Balance Inquiry\n");
+            printf("Your current balance is: Kshs.%.lf\n", balance);
+            break;
+
+        case 2:
+            printf("Deposit\n");
+            printf("Enter amount to deposit:Kshs. \n");
+            scanf("%lf", &amount);
+
+            if (amount > 0) {
+                    balance += amount;
+                    printf("Successfully deposited Kshs.%.2lf\n", amount);
+                    printf("New balance: Kshs.%.2lf\n", balance);
+                } else {
+                    printf("Invalid amount! Deposit must be positive.\n");
+                }
+                break;
+
+        case 3:
+            printf("Withdrawal\n");
+            printf("Enter amount to withdraw: Kshs. \n");
+            scanf("%lf", &amount);
+
+                if (amount > 0) {
+                    if (amount <= balance) {
+                        balance -= amount;
+                        printf("Successfully withdrew Kshs.%.2lf\n", amount);
+                        printf("New balance: Kshs.%.2lf\n", balance);
+                    } else {
+                        printf("Insufficient funds! Your balance is Kshs.%.2lf\n", balance);
+                    }
+                } else {
+                    printf("Invalid amount! Withdrawal must be positive.\n");
+                }
+            break;
+
+        case 4:
+            printf("Exiting system\n");
+            printf("Thank you for using our ATM.\n");
+            break;
+
+        default:
+            printf("Invalid option! Please try again");
+      }
+    }
+    while (choice != 4);
+
+
+    return 0;
+}
+}
